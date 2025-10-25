@@ -1,0 +1,263 @@
+{
+	"info": {
+		"_postman_id": "42703fc1-1c40-4460-b448-cb27d5975eaa",
+		"name": "Roadmaps",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49524956"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Save the new roadmap's ID\r",
+							"pm.test(\"Save roadmapId to environment\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.roadmap._id).to.exist;\r",
+							"  pm.environment.set(\"roadmapId\", jsonData.roadmap._id);\r",
+							"  console.log(\"roadmapId saved:\", jsonData.roadmap._id);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"interest\": \"Testable Roadmap\",\r\n  \"weeks\": {\r\n    \"Week 1\": [\"Step 1.1\", \"Step 1.2\", \"Step 1.3\", \"Step 1.4\"],\r\n    \"Week 2\": [\"Step 2.1\", \"Step 2.2\", \"Step 2.3\", \"Step 2.4\"]\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/roadmaps",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"roadmaps"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get_All_Roadmaps",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that roadmaps is an array\r",
+							"pm.test(\"Roadmaps is an array\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.roadmaps).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/roadmaps",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"roadmaps"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get_raodmap_by_id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that the correct roadmap was returned\r",
+							"pm.test(\"Roadmap ID matches the request\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.roadmap._id).to.equal(pm.environment.get(\"roadmapId\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/roadmaps/{{roadmapId}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"roadmaps",
+						"{{roadmapId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Toggle step",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that the step was marked complete\r",
+							"pm.test(\"Step was marked as completed\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  const step = jsonData.roadmap.weeks[0].steps[0];\r",
+							"  pm.expect(step.completed).to.be.true;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"weekIndex\": 0,\r\n  \"stepIndex\": 0,\r\n  \"completed\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/roadmaps/{{roadmapId}}/step",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"roadmaps",
+						"{{roadmapId}}",
+						"step"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Roadmap",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for success message\r",
+							"pm.test(\"Response message is correct\", function () {\r",
+							"  pm.response.to.have.jsonBody(\"message\", \"  Roadmap & related logs deleted successfully\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/roadmaps/{{roadmapId}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"roadmaps",
+						"{{roadmapId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

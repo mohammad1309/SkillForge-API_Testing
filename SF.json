@@ -1,0 +1,216 @@
+{
+	"info": {
+		"_postman_id": "21d4c6ff-8244-42c2-a715-665ed7eb9fe2",
+		"name": "SkillForge_Testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49524956"
+	},
+	"item": [
+		{
+			"name": "Register_user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 201 Created status\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"  pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that the response message is correct\r",
+							"pm.test(\"Response message is correct\", function () {\r",
+							"  pm.response.to.have.jsonBody(\"message\", \"User registered successfully\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"{{test_email}}\",\r\n  \"password\": \"{{test_password}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/auth/register",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login_user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for a token in the response\r",
+							"pm.test(\"Response body includes a token\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.token).to.exist;\r",
+							"});\r",
+							"\r",
+							"// Test 3: Save the token to the environment\r",
+							"pm.test(\"Save authToken to environment\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  if (jsonData.token) {\r",
+							"    pm.environment.set(\"authToken\", jsonData.token);\r",
+							"    console.log(\"authToken saved:\", jsonData.token);\r",
+							"  }\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"{{test_email}}\",\r\n  \"password\": \"{{test_password}}\"\r\n}   ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/auth/login",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save_interest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that interests were saved\r",
+							"pm.test(\"Response contains the saved interests\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.interests).to.be.an('array');\r",
+							"  pm.expect(jsonData.interests).to.include(\"Full Stack Development\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"interests\": [\"Full Stack Development\", \"DevOps\", \"AI\"]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/auth/save-interests",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"auth",
+						"save-interests"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get_interest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check that interests is an array\r",
+							"pm.test(\"Response contains interests array\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.interests).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/auth/get-interests",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"auth",
+						"get-interests"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

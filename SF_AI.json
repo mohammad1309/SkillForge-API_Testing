@@ -1,0 +1,285 @@
+{
+	"info": {
+		"_postman_id": "78010935-5020-4e9b-afb9-afe32d557a67",
+		"name": "AI and Analysis",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49524956"
+	},
+	"item": [
+		{
+			"name": "Analyze Resume",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for score and suggestions\r",
+							"pm.test(\"Response has score and suggestions\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.score).to.be.a('number');\r",
+							"  pm.expect(jsonData.suggestions).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"text\": \"Experienced software developer with 5 years in JavaScript and React. Proven track record of delivering high-quality code. Increased performance by 20%.\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/analyze-resume",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"analyze-resume"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Match JD",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for match score and keywords\r",
+							"pm.test(\"Response has matchScore, missingKeywords, and suggestions\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.matchScore).to.be.a('number');\r",
+							"  pm.expect(jsonData.missingKeywords).to.be.an('array');\r",
+							"  pm.expect(jsonData.suggestions).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"jdText\": \"Seeking a senior React developer with strong JavaScript skills. Must have experience with performance optimization.\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/match-jd",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"match-jd"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Skill Gap",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for missing skills and resources\r",
+							"pm.test(\"Response has missingSkills and resources\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.missingSkills).to.be.an('array');\r",
+							"  pm.expect(jsonData.resources).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"interests\": [\"Senior React Developer\", \"Node.js\"]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/skill-gap",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"skill-gap"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Career Insights",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for roles, certifications, and skills\r",
+							"pm.test(\"Response has roles, certifications, and prioritySkills\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.roles).to.be.an('array');\r",
+							"  pm.expect(jsonData.certifications).to.be.an('array');\r",
+							"  pm.expect(jsonData.prioritySkills).to.be.an('array');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"resumeScore\": 85,\r\n  \"interests\": [\"Full Stack Development\", \"AI\"],\r\n  \"streaks\": 10,\r\n  \"progress\": 75\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/insights",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"insights"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Dashboard",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test 1: Check for a 200 OK status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test 2: Check for all dashboard properties\r",
+							"pm.test(\"Response contains all dashboard data\", function () {\r",
+							"  const jsonData = pm.response.json();\r",
+							"  pm.expect(jsonData.resumeScore).to.be.a('number');\r",
+							"  pm.expect(jsonData.roadmapProgress).to.be.a('number');\r",
+							"  pm.expect(jsonData.interests).to.be.an('array');\r",
+							"  pm.expect(jsonData.currentStreak).to.be.a('number');\r",
+							"  pm.expect(jsonData.longestStreak).to.be.a('number');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/dashboard",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"dashboard"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
